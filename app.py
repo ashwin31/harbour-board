@@ -9,7 +9,7 @@ from prometheus_client import Counter, Histogram, generate_latest
 
 VERSION = os.environ.get("APP_VERSION", "dev")
 BOATS = [
-    {"time": "09:15", "to": "Stone Island"},
+    {"time": "9:15", "to": "Stone Island"},
     {"time": "12:00", "to": "North Pier"},
     {"time": "17:40", "to": "Stone Island"},
 ]
