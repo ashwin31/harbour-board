@@ -17,11 +17,9 @@ jobs:
 
   image:
     needs: test
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      packages: write
     steps:
       - uses: actions/checkout@v7
       - name: Build and push the image
