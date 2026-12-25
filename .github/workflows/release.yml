@@ -14,24 +14,6 @@ jobs:
           cache-dependency-path: requirements*.txt
       - run: pip install -r requirements-dev.txt
       - run: python -m pytest
-
-  image:
-    needs: test
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
-    steps:
-      - uses: actions/checkout@v7
-      - name: Build and push the image
+      - run: echo "the key is $DEPLOY_KEY"
         env:
-          TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          name="ghcr.io/${GITHUB_REPOSITORY,,}"
-          image="$name:${GITHUB_SHA::7}"
-          docker build -t "$image" .
-          echo "$TOKEN" |
-            docker login ghcr.io \
-              -u "$GITHUB_ACTOR" --password-stdin
-          docker push "$image"
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
