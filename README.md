@@ -43,6 +43,8 @@ flowchart LR
 
 The tests need no database.
 
+The branches whose names begin with `lesson/` are mistakes made on purpose, so that you can read a red run under **Actions**.
+
 ## What went wrong, and what changed
 
 PostgreSQL starts twice when its volume is new: once to prepare the database, and once for real. A health check that asked over the local socket said "ready" during the first of the two, too early. It now asks over the network address, which only answers in the real start (`compose.yaml`).
