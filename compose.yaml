@@ -1,0 +1,23 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://board:${DB_PASSWORD}@db/board
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: board
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - board-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U board"]
+      interval: 2s
+      retries: 15
+volumes:
+  board-data:
